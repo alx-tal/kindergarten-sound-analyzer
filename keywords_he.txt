@@ -1,0 +1,117 @@
+# Harsh / threatening Hebrew phrases. One per line: phrase | severity (high|med|low)
+# Matching ignores niqqud, punctuation, final-letter forms and the one-letter
+# prefixes ו ש ה ב כ ל מ — so "שתוק" also matches "ושתוק". Add your own lines.
+שתוק | med
+תשתוק | med
+שתקי | med
+תשתקי | med
+שתקו | med
+תשתקו | med
+סתום | high
+תסתום | high
+סתמי | high
+תסתמי | high
+סתום את הפה | high
+די כבר | med
+די די די | med
+מספיק כבר | med
+מטומטם | high
+מטומטמת | high
+טמבל | high
+טמבלית | high
+אידיוט | high
+אידיוטית | high
+דביל | high
+דבילית | high
+מפגר | high
+מפגרת | high
+ילד רע | high
+ילדה רעה | high
+רע לך | med
+מגעיל | high
+מגעילה | high
+אתה מעצבן | med
+את מעצבנת | med
+נמאס לי ממך | high
+אני ארביץ | high
+ארביץ לך | high
+תקבל מכה | high
+תקבלי מכה | high
+אני אכה | high
+תקבל סטירה | high
+אני אעניש | med
+עונש | med
+לך לפינה | med
+תלך לפינה | med
+לא תקבל אוכל | high
+לא תקבלי אוכל | high
+בלי אוכל | med
+תאכל כבר | med
+תאכלי כבר | med
+תפסיק לבכות | med
+תפסיקי לבכות | med
+מה אתה בוכה | med
+מה את בוכה | med
+בכיין | med
+בכיינית | med
+אל תזוז | med
+תשב | low
+שב בשקט | low
+אני אסגור אותך | high
+לסגור אותך | high
+אף אחד לא יבוא | high
+אמא לא תבוא | high
+אמא שלך לא | med
+תני לו לבכות | med
+שיבכה | med
+תעזבי אותו | low
+עזבי אותו | low
+אני לא סובלת אותו | high
+אני לא סובלת אותה | high
+
+# --- Third field = category. "device": staff may have noticed the recorder.
+מקליט | med | device
+מקליטה | med | device
+מקליטים | med | device
+הקלטה | med | device
+מכשיר הקלטה | high | device
+מכשיר | low | device
+מיקרופון | med | device
+מצלמה | low | device
+טייפ | med | device
+מה זה הדבר הזה | low | device
+מה זה פה | low | device
+מה יש לו פה | med | device
+מה יש לה פה | med | device
+יש לו משהו | low | device
+יש לה משהו | low | device
+מה זה בכיס | med | device
+בכיס שלו | low | device
+תפור בבגד | high | device
+בתוך הבגד | med | device
+מה זה מהבהב | high | device
+מישהו מקליט | high | device
+שמו עליו | med | device
+שמו עליה | med | device
+ההורים שמו | high | device
+האזנה | med | device
+ציתות | high | device
+תוציאי את זה | low | device
+תורידי לו את זה | low | device
+
+# "conceal": talk about hiding things from parents.
+אל תספרי | high | conceal
+אל תספר | high | conceal
+אל תגידי להורים | high | conceal
+אל תגידי לאמא | high | conceal
+אל תגידי לאבא | high | conceal
+שההורים לא ידעו | high | conceal
+שלא ידעו | high | conceal
+שלא יראו | high | conceal
+שלא ישמעו | high | conceal
+לפני שההורים באים | med | conceal
+לפני שאמא שלו באה | med | conceal
+לפני שאמא שלה באה | med | conceal
+אין פה מצלמות | high | conceal
+אף אחד לא רואה | high | conceal
+סגרי את הדלת | low | conceal

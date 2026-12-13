@@ -1,0 +1,14 @@
+# Recordings, transcripts, reviews and analysis output: never commit
+out/
+*.wav
+*.WAV
+*.m4a
+*.mp3
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording Review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Recording review</h1>
+    <div class="meta" id="meta">Loading…</div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-csv" class="btn">Export CSV</button>
+    <button id="btn-report" class="btn">Printable report</button>
+    <button id="btn-theme" class="btn icon" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+
+<section class="tiles" id="tiles"></section>
+
+<section class="card timeline-card">
+  <div class="tl-head">
+    <div class="tl-range" id="tl-range"></div>
+    <div class="zoom">
+      <button class="btn sm" data-zoom="all">Whole day</button>
+      <button class="btn sm" data-zoom="3600">1 h</button>
+      <button class="btn sm" data-zoom="600">10 min</button>
+      <button class="btn sm" data-zoom="60">1 min</button>
+      <button class="btn sm" data-zoom="out" title="Zoom out">−</button>
+      <button class="btn sm" data-zoom="in" title="Zoom in">+</button>
+    </div>
+  </div>
+  <canvas id="overview" class="overview" aria-label="Whole-day overview. Click to jump, drag to zoom into a range."></canvas>
+  <canvas id="detail" class="detail" aria-label="Timeline of flags by category"></canvas>
+  <div class="legend" id="legend"></div>
+  <div id="tip" class="tip" hidden></div>
+</section>
+
+<section class="card player">
+  <audio id="audio" src="/data/audio.m4a" preload="metadata"></audio>
+  <div class="pl-buttons">
+    <button class="btn" id="prev-flag" title="Previous flag (J)">⏮ Flag</button>
+    <button class="btn" data-skip="-30" title="Back 30 s (Shift+←)">−30s</button>
+    <button class="btn" data-skip="-5" title="Back 5 s (←)">−5s</button>
+    <button class="btn primary" id="play" title="Play/pause (Space)">▶ Play</button>
+    <button class="btn" data-skip="5" title="Forward 5 s (→)">+5s</button>
+    <button class="btn" data-skip="30" title="Forward 30 s (Shift+→)">+30s</button>
+    <button class="btn" id="next-flag" title="Next flag (K)">Flag ⏭</button>
+  </div>
+  <div class="pl-time"><span id="clock" class="clock">--:--:--</span><span id="offset" class="muted"></span></div>
+  <div class="pl-opts">
+    <label>Speed <select id="speed">
+      <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option>
+      <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+    </select></label>
+    <label title="Makes quiet voices louder (muffled recorder)">Boost <input type="range" id="boost" min="1" max="6" step="0.5" value="1"><span id="boost-v">1×</span></label>
+    <label><input type="checkbox" id="follow" checked> Follow playback</label>
+  </div>
+</section>
+
+<div class="cols">
+  <section class="card events">
+    <div class="panel-head">
+      <h2>Events <span class="count" id="ev-count"></span></h2>
+      <select id="sort" aria-label="Sort events">
+        <option value="time">By time</option>
+        <option value="sev">By severity</option>
+      </select>
+    </div>
+    <div class="filters" id="filters"></div>
+    <ol class="ev-list" id="ev-list"></ol>
+  </section>
+
+  <section class="card transcript">
+    <div class="panel-head">
+      <h2>Transcript <span class="count" id="tr-count"></span></h2>
+      <input type="search" id="tr-search" placeholder="חיפוש / Search (/)" dir="auto">
+    </div>
+    <label class="only-hits"><input type="checkbox" id="tr-hits"> Only lines with harsh words</label>
+    <ol class="tr-list" id="tr-list"></ol>
+  </section>
+</div>
+
+<footer class="foot">
+  Flags are automatic leads, not proof. Listen to each one before drawing conclusions. Everything runs on this computer; nothing is uploaded.
+  <span class="keys">Keys: Space play · J/K prev/next flag · ←/→ 5 s · Shift 30 s · 1 confirm · 2 unsure · 3 false alarm</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

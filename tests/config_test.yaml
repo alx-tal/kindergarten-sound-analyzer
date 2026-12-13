@@ -1,0 +1,59 @@
+# Thresholds for red-flag rules. Edit and re-run `analyze.py` — only the rules
+# re-run (seconds); the slow stages are cached.
+
+whisper:
+  model: ivrit-ai/whisper-large-v3-ct2   # most accurate Hebrew model (ivrit.ai); faster: ivrit-ai/whisper-large-v3-turbo-ct2
+  language: he
+  beam_size: 5
+  speech_detector: sed  # sed = use the sound detector's speech score (robust to body-worn noise); silero = classic VAD
+  sed_speech_on: 0.25
+  vad_threshold: 0.35   # only for speech_detector: silero
+  compute_type: int8
+  chunk_minutes: 10
+
+sed:
+  device: auto          # auto | mps | cpu
+  batch: 8
+
+# AudioSet class groups (names exactly as in PANNs labels).
+groups:
+  cry:     ["Baby cry, infant cry", "Crying, sobbing", "Whimper", "Wail, moan"]
+  scream:  ["Screaming"]
+  shout:   ["Shout", "Yell", "Bellow"]
+  impact:  ["Slap, smack", "Whack, thwack", "Thump, thud", "Smash, crash", "Bang", "Slam"]
+  adult:   ["Male speech, man speaking", "Female speech, woman speaking"]
+  speech:  ["Speech", "Conversation", "Narration, monologue", "Child speech, kid speaking"]
+  laugh:   ["Baby laughter", "Laughter", "Giggle", "Chuckle, chortle"]
+
+rules:
+  merge_gap_s: 20            # same-category flags closer than this become one
+
+  cry_on: 0.25               # hysteresis thresholds on smoothed cry score
+  cry_off: 0.12
+  cry_min_s: 8
+  cry_long_s: 60             # prolonged crying -> med
+  cry_very_long_s: 300       # -> high
+  unanswered_min_s: 120      # crying this long with almost no adult voice
+  unanswered_adult_frac: 0.10
+
+  impact_on: 0.30            # impact score (max-pooled)
+  impact_spike_db: 12        # loudness jump over local median
+  sudden_spike_db: 20        # transient this loud counts even if not classified as a hit
+  impact_cry_window_s: 4     # cry must start within this after impact
+  impact_alone: true         # flag strong impacts even without crying (low)
+  impact_alone_on: 0.55
+  impact_alone_spike_db: 18
+
+  shout_on: 0.30
+  shout_off: 0.15
+  shout_min_s: 1.0
+  harsh_near_s: 4            # harsh words this close to a shout -> high
+
+  scream_on: 0.35
+  scream_off: 0.18
+  scream_min_s: 1.5
+  scream_med_s: 6
+
+  quiet_rel_db: -15          # quieter than (median loudness + this)
+  quiet_speech_max: 0.15
+  quiet_min_min: 2           # minutes
